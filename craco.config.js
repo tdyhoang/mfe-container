@@ -8,8 +8,10 @@ module.exports = {
         new ModuleFederationPlugin({
           name: "containerApp",
           remotes: {
-            headerApp: "headerApp@http://localhost:3000/remoteEntry.js",
-            footerApp: "footerApp@http://localhost:3001/remoteEntry.js",
+            headerApp:
+              "headerApp@https://mfe-header-ten.vercel.app/remoteEntry.js",
+            footerApp:
+              "footerApp@https://mfe-footer-alpha.vercel.app/remoteEntry.js",
           },
           shared: {
             ...deps,
