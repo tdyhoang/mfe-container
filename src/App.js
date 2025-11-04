@@ -1,25 +1,20 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { Suspense } from "react";
 
-function App() {
+const Header = React.lazy(() => import("headerApp/Header"));
+const Footer = React.lazy(() => import("footerApp/Footer"));
+
+const App = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      <Suspense>
+        <Header />
+      </Suspense>
+      <main style={{ padding: "2rem", minHeight: "80vh" }}></main>
+      <Suspense>
+        <Footer />
+      </Suspense>
     </div>
   );
-}
+};
 
 export default App;
